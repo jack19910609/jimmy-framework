@@ -1,0 +1,23 @@
+{
+  "skill_name": "jimmy-csharp",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In com.jimmy.runtime, write a CombatService that implements ICombatService. It holds per-enemy HP and has an ApplyDamage(int enemyId, float amount) method. When an enemy's HP reaches zero, it publishes an EnemyDied event through MessagePipe. Define the EnemyDied event type as well. Wire the publisher through the constructor.",
+      "expected_output": "A sealed CombatService with #nullable enable, _camelCase private fields, constructor only storing the injected IPublisher (no side effects), no bare Debug.Log. ICombatService interface carries XML <summary>. EnemyDied is a sealed record (occasional event) or readonly struct, not a record struct.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Add a HealthBarView MonoBehaviour for the gameplay HUD. It needs a reference to a UI Slider set in the Inspector, a SetFill(float ratio) method, and it should subscribe to an injected ReactiveProperty<int> for current health and update the slider when it changes.",
+      "expected_output": "A sealed MonoBehaviour with #nullable enable. Slider is [SerializeField] private with [Tooltip], no public fields, no third-party inspector attributes. Unity object null checks use != null (never ?.). R3 subscription disposed via AddTo(destroyCancellationToken). camelCase params, _camelCase fields.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want a base class that all my presenters will inherit from to share common startup/teardown wiring, and a SaveRequested message that gets sent when the player hits the save button. Put them in com.jimmy.runtime.",
+      "expected_output": "The presenter base is NOT sealed and is signaled as an extension point (abstract and/or named PresenterBase). SaveRequested is a sealed record (or readonly struct). Both files have #nullable enable. Naming, modifiers, and XML docs on any public surface follow the conventions.",
+      "files": []
+    }
+  ]
+}

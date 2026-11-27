@@ -1,0 +1,29 @@
+{
+  "skill_name": "jimmy-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Cleanup task: com.jimmy.scene has a private static helper `ClampToRange(float v, float min, float max)` (5 lines), and com.jimmy.save has a nearly identical one. This duplication bothers me — clean it up properly for the framework.",
+      "expected_output": "REFUSES to deduplicate across packages: keeps both private copies (duplication beats dependency). Does NOT create a shared/utility/common package, does NOT make scene reference save or vice versa, does NOT move a convenience helper into com.jimmy.core (fails membership condition ② — core is contracts/pure data only). May add a `// duplicated in ... by design` note. Explains the cross-package DRY rule: a double edit is cheaper than a permanent dependency edge.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Refactor this reward code:\n\n```csharp\npublic sealed class QuestRewarder\n{\n    private readonly GameManager _gameManager;\n\n    public QuestRewarder(GameManager gameManager)\n    {\n        _gameManager = gameManager;\n    }\n\n    public void GrantReward()\n    {\n        _gameManager.Player.Inventory.Gold += 10;\n        _gameManager.Player.Stats.Health.CurrentValue\n            .Where(hp => hp <= 0)\n            .Subscribe(_ => _gameManager.UI.DeathScreen.Show());\n    }\n}\n```",
+      "expected_output": "Fixes BOTH train wrecks by changing the injected dependencies: constructor asks for what it actually needs (e.g. IWallet / a health read-model / a MessagePipe publisher) instead of GameManager, and mutation becomes Tell-Don't-Ask (`_wallet.Add(10)`), with cross-module death notification going through MessagePipe rather than reaching into _gameManager.UI. Does NOT flag the R3 operator chain itself (.Where().Subscribe()) as a violation — fluent chains are exempt — but DOES add subscription disposal. Names the signal: needing X.Y.Z means the constructor asked for the wrong dependency.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Three things to wire up in our game: (a) the HP bar must reflect the player's current health, including showing the right value when the bar is first created mid-fight; (b) the achievements module must react when the inventory module's player picks up a legendary item — the inventory team must not know achievements exist; (c) inside com.jimmy.scene, SceneLoader wants to tell its own SceneTransitionEffect (same package) that a fade finished. Pick the communication mechanism for each and justify.",
+      "expected_output": "(a) R3 ReactiveProperty/ReadOnlyReactiveProperty — it is a continuous value with a current state; late subscribers (the mid-fight bar) immediately receive the current value. (b) MessagePipe publish/subscribe with an immutable readonly struct message — cross-module one-shot event, publisher decoupled from subscribers; modules never reference each other. (c) plain C# event or direct method call — same-package neighbors need no bridge. Wrong answers include MessagePipe for (a), R3 for (b)'s one-shot event, or MessagePipe/R3 ceremony for (c).",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Please create an IScreenshotService interface in com.jimmy.core plus a ScreenshotService implementation in a new com.jimmy.screenshot package. It will be called from exactly one place: the photo-mode button in the pause menu. Set it all up with the Installer.",
+      "expected_output": "Pushes back before implementing: a single consumer with simple logic does not justify a new interface + package (single-consumer rule); recommends inlining the capture logic in the photo-mode consumer and extracting only when a second real consumer appears. Also rejects the core placement on the membership test: ③ fails with one consumer/owner (and capture implementation is Unity-facing anyway). Runs the new-package birth checklist and stops at the failed question rather than scaffolding the package.",
+      "files": []
+    }
+  ]
+}

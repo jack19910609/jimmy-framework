@@ -1,0 +1,23 @@
+{
+  "skill_name": "jimmy-unity",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an EnemyRadar MonoBehaviour for the gameplay layer. Every frame it collects all active enemies within a configurable radius of itself and exposes the current count. It has access to all enemies in the scene.",
+      "expected_output": "Per-frame work allocates nothing: the result list is a pre-sized readonly field reused via Clear() + manual foreach (NOT LINQ, NOT new List in Update). The full enemy set is gathered ONCE (cached in Awake/Start or injected) — never FindObjectsByType/Find inside Update. The radius check uses squared distance ((pos - p).sqrMagnitude < radius * radius), NOT Vector3.Distance / .magnitude. The radius is a [SerializeField] private with [Tooltip]. Unity object checks use != null, never ?.. sealed MonoBehaviour, #nullable enable, _camelCase fields, camelCase params.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Each turret in my scene should rotate every frame to face the player, and only fire when the player is within view of the main camera. Wire up the turret behaviour.",
+      "expected_output": "No GameObject.Find and no Camera.main inside Update — the player reference and the Camera are cached in Awake/Start, or injected via a [Inject] method (NOT a MonoBehaviour constructor), into = null! fields. Update does no GetComponent and no per-frame allocation. Unity object references are guarded with != null (never ?. / is null). sealed MonoBehaviour, #nullable enable.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "When the player presses Save, write the save file to disk asynchronously and then refresh the save-slot label in the UI.",
+      "expected_output": "Async uses UniTask, never Task.Result / Task.Wait on the main thread. Any Unity API (the UI label) is touched only on the main thread — switch back with UniTask.SwitchToMainThread() after the off-thread I/O if needed. The method carries a CancellationToken as its last parameter (or uses destroyCancellationToken). #nullable enable, Async suffix on the method, no bare Debug.Log.",
+      "files": []
+    }
+  ]
+}
