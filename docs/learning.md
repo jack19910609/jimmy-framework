@@ -11,9 +11,9 @@
 | Fluent Builder | `FluentBuilder/` | ✅ 範例完成 | 設計框架的設定 API 時參考 |
 | ObservableCollections | `ObservableCollections/` | ✅ 範例完成 | `com.jimmy.ui` 列表綁定（待定） |
 | 狀態機 | `StateMachine/Stage0_DoorStateMachine.cs` | 🟡 Stage0 待你完成（TODO 1–3，`Stage0Demo` 還沒建立） | `com.jimmy.state` |
-| VContainer 基礎 | （尚未建立） | ⬜ 等 M0 安裝完 | 決定框架的抽象程度 |
-| R3 基礎 | （尚未建立） | ⬜ | 同上 |
-| MessagePipe 基礎 | （尚未建立） | ⬜ 等 M0 安裝完 | 同上 |
+| VContainer 基礎 | （尚未建立） | ⬜ 可以開始 | 決定框架的抽象程度 |
+| R3 基礎 | （尚未建立） | ⬜ 可以開始 | 同上 |
+| MessagePipe 基礎 | （尚未建立） | ⬜ 可以開始 | 同上 |
 
 ## 底層函式庫路線（框架定位的前置作業）
 

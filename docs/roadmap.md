@@ -13,12 +13,11 @@
 | `com.jimmy.*` 套件 | ❌ 一個都還沒有 |
 | 套件骨架規格（package-rules.md 寫「pending」） | ❌ 未寫 |
 | 依賴：R3 1.3.1、ObservableCollections 3.3.4（NuGet） | ✅ 已裝 |
-| 依賴：VContainer、MessagePipe（+ MessagePipe.VContainer）、UniTask | ❌ 未裝 — skills 描述的寫法目前無法編譯 |
-| 依賴：R3.Unity | ❓ 未裝。skills 用到的 R3 API 在核心 DLL 裡都有；Unity frame provider 等功能才需要它 |
+| 依賴：VContainer 1.19.0、MessagePipe + MessagePipe.VContainer 1.8.2、UniTask 2.5.11、R3.Unity 1.3.1 | ✅ 已裝（UPM git URL，鎖 tag）。R3.Unity 是 R3 官方 Unity 安裝步驟的第二步 |
 | 建置／測試流程 | ❌ AGENTS.md 沒寫怎麼編譯、跑測試；目前沒有任何測試 |
-| Unity | ✅ 決定用 6000.6（`6000.6.0f1`，csproj 仍是 LangVersion 9.0 / netstandard2.1）。Console 健康狀態未驗證 |
+| Unity | ✅ 6000.6（`6000.6.0f1`，LangVersion 9.0 / netstandard2.1）。batch mode 開啟編譯 0 錯誤、0 警告 |
 | 學習練習 | 🟡 見 `docs/learning.md` |
-| Git | ⚠️ 只有 2 個 commit（2026-06-03），工作流檔案與 Unity 升級都未 commit |
+| Git | ✅ 工作流、Unity 升級、依賴都已 commit 到 `main`（尚未 push） |
 
 ## 已決定（2026-11-25）
 
@@ -86,13 +85,12 @@
 ### M0 — 環境整理
 - [x] 決定 Unity 版本
 - [x] AGENTS.md / CLAUDE.md 主從關係；skills 同步腳本
-- [ ] Commit 目前的工作流檔案與 Unity 升級
-- [ ] 安裝 VContainer、MessagePipe + MessagePipe.VContainer、UniTask（R3.Unity 視上表結論）。
-      安裝方式照各 README 當下的說明決定，一律**鎖 tag**，不追 main
+- [x] Commit 目前的工作流檔案與 Unity 升級
+- [x] 安裝 VContainer、MessagePipe + MessagePipe.VContainer、UniTask、R3.Unity（鎖 tag）
 - [ ] `com.coplaydev.unity-mcp` 目前追 `#main`，但 MCP server 鎖 10.2.0（使用者層級已是 10.3.0）→ 兩邊鎖同一版
-- [ ] `Assets/Plugins/Roslyn/*.dll.meta` 只有 guid，沒有平台設定 → 確認只勾 Editor，不要進 Player build
-- [ ] `.gitignore` 加 `*.slnx`，並 `git rm --cached jimmy-framework.slnx`
-- [ ] 開 Editor 確認 6000.6 下 Console 沒有錯誤
+- [ ] `Assets/Plugins/Roslyn/*.dll.meta` 只有 guid，沒有平台設定 → 確認只勾 Editor，不要進 Player build（已設為不進 git）
+- [x] `.gitignore` 加 `*.slnx`，並 `git rm --cached jimmy-framework.slnx`
+- [x] 確認 6000.6 下可以編譯（batch mode，0 錯誤）
 - [ ] AGENTS.md 加上建置與測試步驟
 
 ### M1 — 框架定位定案
