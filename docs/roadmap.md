@@ -14,7 +14,7 @@
 | 套件骨架規格（package-rules.md 寫「pending」） | ❌ 未寫 |
 | 依賴：R3 1.3.1、ObservableCollections 3.3.4（NuGet） | ✅ 已裝 |
 | 依賴：VContainer 1.19.0、MessagePipe + MessagePipe.VContainer 1.8.2、UniTask 2.5.11、R3.Unity 1.3.1 | ✅ 已裝（UPM git URL，鎖 tag）。R3.Unity 是 R3 官方 Unity 安裝步驟的第二步 |
-| 建置／測試流程 | ✅ AGENTS.md「Build & test」（Editor 關：Unity CLI batch mode；Editor 開：Unity MCP）。目前沒有任何測試 |
+| 建置／測試流程 | ✅ AGENTS.md「Build & test」，全部用 Unity CLI（Editor 關：batch mode；Editor 開：`com.unity.pipeline` 1.0.1）。目前沒有任何測試 |
 | Unity | ✅ 6000.6（`6000.6.0f1`，LangVersion 9.0 / netstandard2.1）。batch mode 開啟編譯 0 錯誤、0 警告 |
 | 學習練習 | 🟡 見 `docs/learning.md` |
 | Git | ✅ 工作流、Unity 升級、依賴都已 commit 到 `main`（尚未 push） |
@@ -25,6 +25,9 @@
 - `AGENTS.md` 當主檔，`CLAUDE.md` 只匯入它。
 - skills 以 `.agents/skills` 為來源，用同步腳本產生 `.claude/skills`（Windows 上 symlink 不可靠）。
 - `_Learning/` 是沙盒，不套用規則；畢業時照規則重寫。進度記在 `docs/learning.md`。
+- Editor 自動化改用 Unity CLI + `com.unity.pipeline`，移除 Unity MCP（2026-11-30）。
+  理由：只要裝 CLI，clone 下來 manifest 就會帶好套件；不用 Python server、不用對齊版號，也不用手動放 Roslyn。
+  使用者層級的 Unity MCP 留給其他專案用，本專案用 `.claude/settings.local.json` 的 deny 和 `.codex/config.toml` 的 `enabled = false` 關掉。
 
 ## 框架重新討論（進行中）
 
@@ -94,6 +97,7 @@
 - [x] `.gitignore` 加 `*.slnx`，並 `git rm --cached jimmy-framework.slnx`
 - [x] 確認 6000.6 下可以編譯（batch mode，0 錯誤）
 - [x] AGENTS.md 加上建置與測試步驟
+- [x] 改用 Unity CLI 取代 Unity MCP：裝 `com.unity.pipeline` 1.0.1、移除 `com.coplaydev.unity-mcp` 和本機的 `Assets/Plugins/Roslyn`（2026-11-30）
 
 ### M1 — 框架定位定案
 抽象程度、註冊方式、事件 API 先不決定（2026-11-28）：還沒實際用過 VContainer，

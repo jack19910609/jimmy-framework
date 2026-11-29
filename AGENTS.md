@@ -49,11 +49,19 @@ Editor"). Never close someone's Editor to get the lock — use the Editor path.
     With no tests yet it reports `total="0"` and exits `0`.
     Always pass `--output`; the default `test-results.xml` lands untracked
     in the repo root.
-- **Editor open** (Unity MCP; with several Editors connected, call
-  `set_active_instance` with this project's `Name@hash` first):
-  - Compile: `refresh_unity` (`compile: request`), then `read_console`
-    with `types: ["error"]` — empty means clean.
-  - EditMode tests: `run_tests` (`mode: EditMode`), then `get_test_job`.
+- **Editor open** (Unity CLI through the project's `com.unity.pipeline`
+  package). Other projects' Editors may be running too, so pass
+  `--project-path <this repo's full path>` on every call; without it the
+  target follows the shell's cwd. Never drive an Editor whose project is
+  not this checkout.
+  - Compile: `unity recompile --project-path <repo>`. Exit `0` clean,
+    `6` compile errors (listed on stderr), `12` no reachable Editor
+    (unknown, not a failure).
+  - EditMode tests: `unity command test run --mode editor --project-path <repo>`.
+    With no tests yet it exits `2` ("No EditMode tests found").
+  - Console: `unity command console get --level error --project-path <repo>`.
+    Never run `console clear` (it wipes everyone's entries).
+  - The Unity MCP server is not used in this project; don't call its tools.
 
 ## Sandbox: `Assets/_Learning/`
 - Learning experiments. The skills' rules do **not** apply there — don't

@@ -109,8 +109,5 @@ InitTestScene*.unity*
 # Generated solution file (Unity regenerates it, like *.sln / *.csproj)
 *.slnx
 
-# Local-only dev tooling: Roslyn DLLs installed for the Unity MCP bridge,
-# and Codex project config (contains machine-specific paths)
-/[Aa]ssets/[Pp]lugins/[Rr]oslyn/
-/[Aa]ssets/[Pp]lugins/[Rr]oslyn.meta
+# Local-only dev tooling: Codex project config (machine-specific)
 /.codex/
