@@ -87,7 +87,8 @@
 - [x] AGENTS.md / CLAUDE.md 主從關係；skills 同步腳本
 - [x] Commit 目前的工作流檔案與 Unity 升級
 - [x] 安裝 VContainer、MessagePipe + MessagePipe.VContainer、UniTask、R3.Unity（鎖 tag）
-- [ ] `com.coplaydev.unity-mcp` 目前追 `#main`，但 MCP server 鎖 10.2.0（使用者層級已是 10.3.0）→ 兩邊鎖同一版
+- [x] `com.coplaydev.unity-mcp` 目前追 `#main`，但 MCP server 鎖 10.2.0（使用者層級已是 10.3.0）→ 兩邊鎖同一版
+      （2026-11-30：套件鎖 `#v10.3.0`，本機 server 設定同步 `mcpforunityserver==10.3.0`；套件版號與 server 版號一一對應）
 - [ ] `Assets/Plugins/Roslyn/*.dll.meta` 只有 guid，沒有平台設定 → 確認只勾 Editor，不要進 Player build（已設為不進 git）
 - [x] `.gitignore` 加 `*.slnx`，並 `git rm --cached jimmy-framework.slnx`
 - [x] 確認 6000.6 下可以編譯（batch mode，0 錯誤）
