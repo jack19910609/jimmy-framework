@@ -89,7 +89,8 @@
 - [x] 安裝 VContainer、MessagePipe + MessagePipe.VContainer、UniTask、R3.Unity（鎖 tag）
 - [x] `com.coplaydev.unity-mcp` 目前追 `#main`，但 MCP server 鎖 10.2.0（使用者層級已是 10.3.0）→ 兩邊鎖同一版
       （2026-11-30：套件鎖 `#v10.3.0`，本機 server 設定同步 `mcpforunityserver==10.3.0`；套件版號與 server 版號一一對應）
-- [ ] `Assets/Plugins/Roslyn/*.dll.meta` 只有 guid，沒有平台設定 → 確認只勾 Editor，不要進 Player build（已設為不進 git）
+- [x] `Assets/Plugins/Roslyn/*.dll.meta` 只有 guid，沒有平台設定 → 確認只勾 Editor，不要進 Player build（已設為不進 git）
+      （2026-11-30：本機已改成 Any Platform 關、Editor 開；`execute_code` 強制 Roslyn 驗證可用。資料夾不進 git，新 clone 要重設）
 - [x] `.gitignore` 加 `*.slnx`，並 `git rm --cached jimmy-framework.slnx`
 - [x] 確認 6000.6 下可以編譯（batch mode，0 錯誤）
 - [ ] AGENTS.md 加上建置與測試步驟
