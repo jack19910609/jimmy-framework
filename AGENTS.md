@@ -36,6 +36,25 @@ agent. `CLAUDE.md` only imports it — edit here, not there.
 - Skills ship with the framework to other projects: every rule carries its
   own reasoning; never cite this repo's history or external projects.
 
+## Build & test
+Batch mode needs the project lock, so it only works while no Editor has
+this project open; otherwise it exits `6` ("already open in a running
+Editor"). Never close someone's Editor to get the lock — use the Editor path.
+
+- **Editor closed** (Unity CLI, run from the repo root; `Logs/` is ignored):
+  - Compile: `unity run . --log-file Logs/batch.log --no-tail -- -nographics`.
+    Exit `0` = clean; any `error CS` in the log is a failure.
+  - EditMode tests: `unity test . --mode EditMode --output Logs/test-results.xml`.
+    Exit `0` pass, `8` failing tests, `6` no verdict (compile error, lock).
+    With no tests yet it reports `total="0"` and exits `0`.
+    Always pass `--output`; the default `test-results.xml` lands untracked
+    in the repo root.
+- **Editor open** (Unity MCP; with several Editors connected, call
+  `set_active_instance` with this project's `Name@hash` first):
+  - Compile: `refresh_unity` (`compile: request`), then `read_console`
+    with `types: ["error"]` — empty means clean.
+  - EditMode tests: `run_tests` (`mode: EditMode`), then `get_test_job`.
+
 ## Sandbox: `Assets/_Learning/`
 - Learning experiments. The skills' rules do **not** apply there — don't
   "fix" style in those files unless asked.
