@@ -53,8 +53,14 @@ Editor"). Never close someone's Editor to get the lock — use the Editor path.
   package). Other projects' Editors may be running too, so pass
   `--project-path <this repo's full path>` on every call; without it the
   target follows the shell's cwd. Never drive an Editor whose project is
-  not this checkout. Run these outside any agent sandbox (e.g. Codex's):
-  inside it the CLI can't reach the Editor and every call exits `12`.
+  not this checkout.
+  - Run these outside the agent sandbox. A sandbox that uses another OS
+    account (Codex on Windows) can't read the Editor's discovery file
+    (`Library/Pipeline/.unity-pipeline-port`, owner-only because it holds
+    the token that lets callers run code in the Editor). `unity status`
+    then exits `6` with `STATUS_DESCRIPTOR_UNREADABLE`; `unity command`
+    waits and exits `14`, wrongly reporting "compiling". Ask to run the
+    one command outside the sandbox; never widen access to that file.
   - The open Editor is shared with other sessions: don't modify, save or
     close a scene you didn't open. For scratch work, add a new untitled
     scene additively and close it unsaved when done.
