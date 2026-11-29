@@ -53,13 +53,17 @@ Editor"). Never close someone's Editor to get the lock — use the Editor path.
   package). Other projects' Editors may be running too, so pass
   `--project-path <this repo's full path>` on every call; without it the
   target follows the shell's cwd. Never drive an Editor whose project is
-  not this checkout.
+  not this checkout. Run these outside any agent sandbox (e.g. Codex's):
+  inside it the CLI can't reach the Editor and every call exits `12`.
   - The open Editor is shared with other sessions: don't modify, save or
     close a scene you didn't open. For scratch work, add a new untitled
     scene additively and close it unsaved when done.
   - Compile: `unity recompile --project-path <repo>`. Exit `0` clean,
     `6` compile errors (listed on stderr), `12` no reachable Editor
-    (unknown, not a failure).
+    (unknown, not a failure). On `12`, run
+    `unity status --project-path <repo>`: an Editor that booted with
+    compile errors is in Safe Mode (no Pipeline loaded), and status lists
+    those errors.
   - EditMode tests: `unity command test run --mode editor --project-path <repo>`.
     With no tests yet it exits `2` ("No EditMode tests found").
   - Console: `unity command console get --level error --project-path <repo>`.
