@@ -17,7 +17,7 @@
 | 建置／測試流程 | ✅ AGENTS.md「Build & test」，全部用 Unity CLI（Editor 關：batch mode；Editor 開：`com.unity.pipeline` 1.0.1）。目前沒有任何測試 |
 | Unity | ✅ 6000.6（`6000.6.0f1`，LangVersion 9.0 / netstandard2.1）。batch mode 開啟編譯 0 錯誤、0 警告 |
 | 學習練習 | 🟡 見 `docs/learning.md` |
-| Git | ✅ 工作流、Unity 升級、依賴都已 commit 到 `main`（尚未 push） |
+| Git | ✅ 工作流、Unity 升級、依賴、M0 收尾都已 commit 到 `main` 並 push |
 
 ## 已決定（2026-11-25）
 
@@ -94,6 +94,7 @@
       （2026-11-30：套件鎖 `#v10.3.0`，本機 server 設定同步 `mcpforunityserver==10.3.0`；套件版號與 server 版號一一對應）
 - [x] `Assets/Plugins/Roslyn/*.dll.meta` 只有 guid，沒有平台設定 → 確認只勾 Editor，不要進 Player build（已設為不進 git）
       （2026-11-30：本機已改成 Any Platform 關、Editor 開；`execute_code` 強制 Roslyn 驗證可用。資料夾不進 git，新 clone 要重設）
+      （已被下方「改用 Unity CLI」取代：Roslyn 資料夾已刪除，Pipeline 自帶 Roslyn）
 - [x] `.gitignore` 加 `*.slnx`，並 `git rm --cached jimmy-framework.slnx`
 - [x] 確認 6000.6 下可以編譯（batch mode，0 錯誤）
 - [x] AGENTS.md 加上建置與測試步驟
