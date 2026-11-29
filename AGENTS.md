@@ -54,6 +54,9 @@ Editor"). Never close someone's Editor to get the lock — use the Editor path.
   `--project-path <this repo's full path>` on every call; without it the
   target follows the shell's cwd. Never drive an Editor whose project is
   not this checkout.
+  - The open Editor is shared with other sessions: don't modify, save or
+    close a scene you didn't open. For scratch work, add a new untitled
+    scene additively and close it unsaved when done.
   - Compile: `unity recompile --project-path <repo>`. Exit `0` clean,
     `6` compile errors (listed on stderr), `12` no reachable Editor
     (unknown, not a failure).
