@@ -54,13 +54,16 @@ Editor"). Never close someone's Editor to get the lock — use the Editor path.
   `--project-path <this repo's full path>` on every call; without it the
   target follows the shell's cwd. Never drive an Editor whose project is
   not this checkout.
-  - Run these outside the agent sandbox. A sandbox that uses another OS
-    account (Codex on Windows) can't read the Editor's discovery file
+  - Run these outside the agent sandbox. Sandboxes (Codex on Windows)
+    block either reading the Editor's discovery file
     (`Library/Pipeline/.unity-pipeline-port`, owner-only because it holds
-    the token that lets callers run code in the Editor). `unity status`
-    then exits `6` with `STATUS_DESCRIPTOR_UNREADABLE`; `unity command`
-    waits and exits `14`, wrongly reporting "compiling". Ask to run the
-    one command outside the sandbox; never widen access to that file.
+    the token that lets callers run code in the Editor) or the loopback
+    connection to it, depending on the sandbox mode. The symptom varies:
+    `STATUS_DESCRIPTOR_UNREADABLE`, `STATUS_ALL_UNREACHABLE`,
+    `EDITOR_TIMEOUT`, or a wait ending in a wrong "compiling" message,
+    with exit `1`, `6`, `12` or `14`. Don't diagnose by exit code: if
+    sandboxed, ask to run the one command outside the sandbox. Never
+    widen access to that file.
   - The open Editor is shared with other sessions: don't modify, save or
     close a scene you didn't open. For scratch work, add a new untitled
     scene additively and close it unsaved when done.
