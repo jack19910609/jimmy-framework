@@ -11,7 +11,7 @@
 | Fluent Builder | `FluentBuilder/` | ✅ 範例完成 | 設計框架的設定 API 時參考 |
 | ObservableCollections | `ObservableCollections/` | ✅ 範例完成 | `com.jimmy.ui` 列表綁定（待定） |
 | 狀態機 | `StateMachine/Stage0_DoorStateMachine.cs` | 🟡 Stage0 待你完成（TODO 1–3，`Stage0Demo` 還沒建立） | `com.jimmy.state` |
-| VContainer 基礎 | `VContainer/Stage1_Greeting.cs`、`Stage1LifetimeScope.cs`、`Stage1.unity` | ✅ Stage1 完成（建構子注入、少註冊的錯誤）；下一步：`[Inject]` 注入 MonoBehaviour | 決定框架的抽象程度 |
+| VContainer 基礎 | `VContainer/Stage1_*`、`Stage2_*`（各有 LifetimeScope 和場景） | ✅ Stage1 完成（建構子注入、少註冊的錯誤）；✅ Stage2 完成（`[Inject]` 方法注入；元件沒註冊只會得到 NRE）；下一步：Entry point `ITickable` | 決定框架的抽象程度 |
 | R3 基礎 | （尚未建立） | ⬜ 可以開始 | 同上 |
 | MessagePipe 基礎 | （尚未建立） | ⬜ 可以開始 | 同上 |
 
