@@ -4,13 +4,14 @@
 
 ## 一眼看現況（2026-12-11）
 
+**現在要做的事：VContainer Stage3**（先在 Unity 打開專案，練習 session 會給你 TODO）。
+
 | | 內容 |
 |---|------|
-| ✅ 已完成 | **M0 環境整理**：Unity 6000.6、依賴全部裝好並鎖版本、AGENTS.md 工作流、skills 同步腳本、Unity CLI 建置／測試流程 |
-| ✅ 已完成 | **Core 定位初步定案**（2026-12-11）：Core 只放介面和機制，所有系統都是選裝模組（見「已決定」） |
-| 🟡 進行中 | **M1 第 1 步：底層函式庫練習**。VContainer Stage1、Stage2 完成；下一步 Stage3、Stage4，做完決定更新迴圈要用哪個方案。狀態機 Stage0 還在等你寫 TODO |
-| ⬜ 接下來 | M1 其餘步驟：R3 / MessagePipe 練習 → 痛點清單 → 極小範例遊戲 → 定位文件 → 重寫層級表與 skills |
-| ⬜ 之後 | M2 起才開始寫 `com.jimmy.*` 套件（目前一個都沒有） |
+| ✅ 已完成 | **M0 環境整理**；**Core 放什麼已經定了**（見「已決定 → Core 定位」） |
+| 🟡 進行中 | **M1 主線**：Stage3 → Stage4 → 決定三個待決定問題 → 定位文件 → 調整 skills |
+| ⬜ 之後 | **M2**：寫 `com.jimmy.core`，再用框架做一個極小範例遊戲驗證好不好用 |
+| 🎒 支線 | 狀態機、多場景架構、R3、MessagePipe 練習：有興趣再做，**不擋主線** |
 
 ## 里程碑
 
@@ -23,24 +24,20 @@
 - [x] 改用 Unity CLI 取代 Unity MCP：裝 `com.unity.pipeline` 1.0.1，移除 `com.coplaydev.unity-mcp` 和本機的 `Assets/Plugins/Roslyn`
       （原本「unity-mcp 和 server 鎖同一版」「Roslyn DLL 只進 Editor」兩項已因此不再需要）
 
-### 🟡 M1 — 框架定位定案（進行中）
-抽象程度、註冊方式、事件 API 先不決定（2026-11-28）：還沒實際用過 VContainer，
-也還沒釐清框架要解決哪些問題，現在選只是猜。改成照下面的順序，用實作來回答：
+### 🟡 M1 — 決定框架長什麼樣（進行中）
+主線只列擋住下一步的事，照順序做。練習的細節和觀察記在 `docs/learning.md`。
 
-- [ ] **1. 底層函式庫各寫一個小練習**（路線和進度在 `docs/learning.md`）
-  - 🟡 VContainer：✅ Stage1（建構子注入）、✅ Stage2（`[Inject]` 方法注入）。接下來兩個階段要回答 Core 的待決定問題：
-    - Stage3：Entry point。驗證多個 `IAsyncStartable.StartAsync` 是不是同時開始；試著用一個 Flow 明確寫出初始化順序
-    - Stage4：父子 scope。子 scope 被釋放時清掉什麼；每個 scope 一個 Flow 行不行得通
-    - Stage5：故意少註冊，看錯誤訊息
-  - ⬜ R3：未開始
-  - ⬜ MessagePipe：未開始
-  - （另外：狀態機 Stage0 待你完成 TODO 1–3，之後會變成 `com.jimmy.state` 的雛形）
-  - （另外：多場景架構練習，接在 VContainer Stage4 之後，會變成第 3 步範例遊戲的場景骨架）
-- [ ] **2. 痛點清單**：每一條寫「一般寫法的問題」和「用框架之後」（草稿見下）
-- [ ] **3. 極小範例遊戲**（主選單 → 遊玩 → 結算 → 存最高分），
-      先用一般 Unity 寫法寫一次，看痛點實際出現在哪裡
-- [ ] **4. 一頁定位文件**：回頭決定抽象程度、註冊方式、事件 API，以及層級結構（含 pool 放哪一層）
-- [ ] **5. 依結論調整層級表與 skills**
+- [x] VContainer Stage1：建構子注入（2026-12）
+- [x] VContainer Stage2：`[Inject]` 方法注入（2026-12）
+- [x] Core 定位：Core 只放註冊約定、初始化與暫停、日誌介面（2026-12-11，見「已決定」）
+- [ ] **VContainer Stage3：Entry point** ← 現在在這裡
+  - 多個 `IAsyncStartable.StartAsync` 是不是同時開始；用一個 Flow 明確寫出初始化順序
+  - 比較兩種暫停寫法：每個 `ITickable` 自己檢查，或遊戲時鐘 delta 為 0
+- [ ] **VContainer Stage4：父子 scope**
+  - 子 scope 被釋放時清掉什麼；每個 scope 一個 Flow 行不行得通
+- [ ] **決定「待決定 → M1 會回答的」三個問題**：更新迴圈 A／B／C／D、驅動器放哪一層、共用介面放哪裡
+- [ ] **一頁定位文件**：把 Core 定位和上面三個答案寫成一頁，順便決定層級結構（含 pool 放哪一層）
+- [ ] **依結論調整層級表與 skills**
   - 重寫時逐項檢查（來源：2026-12 用 `/claude-api` prompt-audit 健檢舊版 skills 的發現）：
     - 同一件事只在一個地方定義，其他地方引用它，不重複寫（舊版的 C# event 範圍、core 介面有兩份互相矛盾的說法）
     - 只引用已經存在的檔案（舊版引用了還沒寫的「套件結構文件」）
@@ -49,11 +46,22 @@
     - 規則的理由不依賴特定 Unity 版本的行為（例如 `Camera.main` 的說明）
   - 改完後再跑一次 prompt-audit 確認
 
-#### 痛點清單（草稿）
+### ⬜ M2 — 第一個套件和範例遊戲（待 M1 定案）
+1. 套件骨架規格
+2. `com.jimmy.core`（註冊約定、生命週期與暫停、日誌介面），加上驅動它的 runtime 層
+3. **極小範例遊戲**（主選單 → 遊玩 → 結算 → 存最高分）用框架做出來，
+   對照下面的痛點清單，驗證框架有沒有真的變好寫
+4. 接著依需要做選裝模組，原本的順序供參考：狀態機（`com.jimmy.state`，從 `_Learning/StateMachine` 畢業）
+   → 場景、存檔 → UI、物件池、編輯器工具
+
+公開前還要處理「待決定 → 公開前要決定的」：授權、套件名稱、安裝與發佈、對外文件、CI。
+
+#### 痛點清單（範例遊戲要驗證的）
 
 | 常見痛點 | 一般寫法的問題 | 框架給的 |
 |----------|----------------|----------|
 | 系統之間互相找（`GameManager.Instance`、`FindObjectOfType`） | 依賴藏在程式裡，改一個壞一片，很難測試 | 需要什麼就在建構子寫出來，框架送過來（VContainer） |
+| 註冊、初始化順序容易出錯 | 誰先準備好靠運氣，出錯時很難查 | 每個 scope 一個 Flow，順序寫在一個地方 |
 | UI 要跟著資料變 | 每幀在 `Update` 檢查，或到處手動刷新，常常漏刷 | 資料一變，UI 自動更新（R3） |
 | A 發生事情要通知 B、C、D | 直接呼叫就互相認識；C# event 忘了取消訂閱會洩漏 | 發送的人不用知道誰在聽，訂閱自動解除（MessagePipe） |
 | 遊戲流程散在各處 | 開機 → 選單 → 遊戲 → 結算寫在一堆 `if` 和場景裡，流程看不見 | 狀態機驅動流程，場景載入跟著狀態走 |
@@ -62,10 +70,16 @@
 | 頻繁生成和銷毀物件 | GC 造成卡頓 | 物件池 |
 | 出問題時不知道是誰改了值、誰發了事件 | 只能到處加 log | 除錯視窗 |
 
-### ⬜ M2 之後（待 M1 定案）
-原本的順序供參考：套件骨架規格 → core + logger → runtime + 開機流程 → 第一個 feature module
-（`com.jimmy.state`，從 `_Learning/StateMachine` 畢業）→ scene、save → ui、pool、editor。
-公開前還要處理「待決定」裡的授權、套件名稱、安裝門檻、對外文件、CI。
+### 🎒 支線（不擋主線，有興趣再做）
+細節都在 `docs/learning.md`。做完的心得可以回饋到 M2 的選裝模組。
+
+| 練習 | 狀態 | 之後用在 |
+|------|------|----------|
+| 狀態機 Stage0 | 🟡 等你寫 TODO 1–3 | `com.jimmy.state` |
+| 多場景架構（Scene Controller） | ⬜ 等 VContainer Stage4 做完 | `com.jimmy.scene`、範例遊戲的場景骨架 |
+| R3 基礎 | ⬜ 可以開始 | UI 資料綁定 |
+| MessagePipe 基礎 | ⬜ 可以開始 | 事件模組 |
+| VContainer Stage5（故意少註冊，看錯誤訊息） | ⬜ | 產生器、自動檢查的設計 |
 
 ## 已決定
 
